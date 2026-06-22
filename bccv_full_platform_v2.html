@@ -1,0 +1,506 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;min-height:600px;}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.logo-icon{width:30px;height:30px;background:#054EA0;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-shrink:0;}
+.live-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#0F6E56;font-family:var(--font-mono);background:#E1F5EE;padding:3px 8px;border-radius:999px;}
+.live-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 1.4s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.tabs{display:flex;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);overflow-x:auto;}
+.tab{padding:9px 14px;font-size:11px;cursor:pointer;border:none;background:none;color:var(--color-text-secondary);border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:5px;transition:all .15s;}
+.tab.active{color:#054EA0;border-bottom-color:#054EA0;font-weight:500;}
+.content{padding:14px;}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.kpi{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px;border-top:2px solid var(--ac);}
+.kpi-l{font-size:9px;color:var(--color-text-tertiary);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px;}
+.kpi-v{font-size:22px;font-weight:500;color:var(--ac);font-family:var(--font-mono);line-height:1;}
+.kpi-s{font-size:9px;color:var(--color-text-tertiary);margin-top:2px;}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:12px;}
+.ph{padding:9px 14px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:11px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.pb{padding:12px 14px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+label{font-size:10px;color:var(--color-text-secondary);display:block;margin-bottom:3px;font-family:var(--font-mono);}
+input,select,textarea{width:100%;font-size:12px;padding:6px 9px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);outline:none;transition:border .15s;}
+input:focus,select:focus,textarea:focus{border-color:#054EA0;}
+textarea{resize:vertical;min-height:60px;}
+.btn-primary{background:#054EA0;color:#fff;border:none;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;cursor:pointer;padding:8px 14px;display:inline-flex;align-items:center;gap:6px;transition:opacity .15s;}
+.btn-primary:hover{opacity:.85;}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;}
+.btn-sec{background:none;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:11px;cursor:pointer;padding:6px 12px;color:var(--color-text-secondary);display:inline-flex;align-items:center;gap:5px;transition:all .15s;}
+.btn-sec:hover{background:var(--color-background-secondary);}
+.btn-danger{background:none;border:0.5px solid #E24B4A44;color:#A32D2D;border-radius:var(--border-radius-md);font-size:10px;cursor:pointer;padding:4px 9px;display:inline-flex;align-items:center;gap:4px;}
+.rec{display:flex;align-items:flex-start;gap:9px;padding:8px 9px;border-radius:var(--border-radius-md);border-left:2px solid var(--rc);background:var(--rb);margin-bottom:6px;}
+.rec:last-child{margin-bottom:0;}
+.av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;flex-shrink:0;font-family:var(--font-mono);}
+.badge{display:inline-flex;align-items:center;font-size:9px;padding:1px 7px;border-radius:999px;font-family:var(--font-mono);white-space:nowrap;}
+.fbtn{padding:3px 10px;border-radius:999px;border:0.5px solid var(--color-border-secondary);background:none;color:var(--color-text-secondary);font-size:10px;cursor:pointer;font-family:var(--font-mono);transition:all .15s;}
+.fbtn.on{background:#054EA020;border-color:#054EA0;color:#054EA0;font-weight:500;}
+.alert-bar{background:#FCEBEB;border:0.5px solid #F09595;border-radius:var(--border-radius-md);padding:7px 11px;margin-bottom:10px;font-size:11px;color:#791F1F;display:flex;align-items:center;gap:7px;}
+.stat-bar-wrap{flex:1;background:var(--color-border-tertiary);border-radius:999px;height:4px;overflow:hidden;}
+.stat-fill{height:100%;border-radius:999px;}
+.member-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px;display:flex;align-items:center;gap:10px;}
+.no-data{text-align:center;padding:24px;color:var(--color-text-tertiary);font-size:12px;}
+.tag{display:inline-block;font-size:9px;font-family:var(--font-mono);padding:1px 6px;border-radius:4px;font-weight:500;}
+.section-sep{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:12px 0;}
+.bccv-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.bccv-row:last-child{border-bottom:none;}
+.prog-track{flex:1;background:var(--color-border-tertiary);border-radius:999px;height:5px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:999px;transition:width .8s;}
+.toast-wrap{position:absolute;bottom:16px;right:16px;display:flex;flex-direction:column;gap:6px;pointer-events:none;}
+.toast{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:9px 14px;font-size:11px;display:flex;align-items:center;gap:7px;animation:slideUp .25s ease;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+@keyframes slideUp{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.modal-bg{min-height:300px;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:20px;border-radius:var(--border-radius-lg);}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);padding:18px;width:100%;max-width:420px;}
+</style>
+
+<h2 class="sr-only">BCCV Hub — Hệ thống báo cáo nội bộ PC&TT MCH với dashboard, form nhập liệu, quản lý nhân sự và export CSV</h2>
+
+<div class="app" style="position:relative;">
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:9px;">
+    <div class="logo-icon"><i class="ti ti-scale" aria-hidden="true"></i></div>
+    <div>
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">MCH Legal & Compliance — BCCV Hub</div>
+      <div style="font-size:10px;color:var(--color-text-secondary);">Báo cáo nội bộ PC&TT · Real-time</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <span class="live-badge">LIVE</span>
+    <span style="font-size:10px;color:var(--color-text-tertiary);font-family:var(--font-mono);" id="clock"></span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="sw('dash')" id="tab-dash"><i class="ti ti-layout-dashboard" style="font-size:13px" aria-hidden="true"></i> Dashboard</button>
+  <button class="tab" onclick="sw('form')" id="tab-form"><i class="ti ti-plus" style="font-size:13px" aria-hidden="true"></i> Báo cáo mới</button>
+  <button class="tab" onclick="sw('list')" id="tab-list"><i class="ti ti-list" style="font-size:13px" aria-hidden="true"></i> Tất cả báo cáo</button>
+  <button class="tab" onclick="sw('bccv')" id="tab-bccv"><i class="ti ti-chart-bar" style="font-size:13px" aria-hidden="true"></i> BCCV Tổng hợp</button>
+  <button class="tab" onclick="sw('members')" id="tab-members"><i class="ti ti-users" style="font-size:13px" aria-hidden="true"></i> Nhân sự</button>
+</div>
+
+<div class="content" id="main"></div>
+<div class="toast-wrap" id="toasts"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const TC={'PLXK':'#2d8cf0','PLKD-TT':'#1ad48e','PLVH':'#f59e0b','KSTT':'#8b5cf6','PLTM':'#06b6d4','VHC':'#4eeab0','Khác':'#f472b6'};
+const ST={done:{l:'Hoàn thành',c:'#0F6E56',bg:'#E1F5EE'},wip:{l:'Đang TH',c:'#854F0B',bg:'#FAEEDA'},stuck:{l:'Vướng mắc',c:'#A32D2D',bg:'#FCEBEB'},wait:{l:'Chờ phản hồi',c:'#185FA5',bg:'#E6F1FB'}};
+
+const DEFAULT_BCCV=[
+  {bp:'PLXK',name:'Pháp lý Xuất khẩu',total:21,done:21,color:'#2d8cf0'},
+  {bp:'PLKD-TT',name:'Pháp lý KD-TT',total:318,done:284,color:'#1ad48e'},
+  {bp:'PLVH',name:'Pháp lý Vận hành',total:135,done:86,color:'#f59e0b'},
+  {bp:'KSTT',name:'Kiểm soát Tuân thủ',total:43,done:34,color:'#8b5cf6'},
+  {bp:'PLTM',name:'Pháp lý Thương mại',total:137,done:115,color:'#06b6d4'},
+  {bp:'VHC',name:'Vận hành chung',total:82,done:82,color:'#4eeab0'},
+];
+const DEFAULT_MEMBERS=[
+  {name:'Trân LTB',team:'PLKD-TT',active:true},{name:'HoaTM',team:'PLTM',active:true},
+  {name:'Trân ĐQ',team:'KSTT',active:true},{name:'Huyen NT4',team:'PLKD-TT',active:true},
+  {name:'Tien DTM',team:'KSTT',active:true},{name:'Quỳnh LD',team:'PLVH',active:true},
+  {name:'Nhung NDC',team:'PLXK',active:true},{name:'Duy TD',team:'PLVH',active:true},
+  {name:'Thư NTM',team:'PLVH',active:true},{name:'Hằng NTT',team:'PLVH',active:true},
+  {name:'Dũng DD',team:'KSTT',active:true},{name:'HangNTT3',team:'PLTM',active:true},
+  {name:'TrinhNTP',team:'PLTM',active:false},{name:'ThaoHTT',team:'PLTM',active:false},
+];
+const DEFAULT_REPORTS=[
+  {id:1,date:'03/06 14:22',reporter:'Hằng NTT3',team:'PLTM',status:'wip',company:'MCH',project:'Commercial Legal',content:'Hoàn thiện biên bản thỏa thuận MSC-VCB; review HĐ mua bán MSI',progress:'',deadline:'',blocker:'Chờ VCB xác nhận điều khoản'},
+  {id:2,date:'03/06 15:10',reporter:'Ngọc NTK',team:'KSTT',status:'done',company:'MCH',project:'BCCV Pilot',content:'Cập nhật daily tasks BCCV Hub, chuẩn hóa dữ liệu',progress:'100%',deadline:'',blocker:''},
+  {id:3,date:'03/06 16:00',reporter:'Trân QT',team:'KSTT',status:'wip',company:'MCH',project:'ĐGTT Định kỳ 2026',content:'Xử lý dữ liệu đánh giá tuân thủ Đợt 2, tổng hợp báo cáo',progress:'75%',deadline:'05/06/2026',blocker:'Chờ auditee phản hồi hồ sơ'},
+  {id:4,date:'08/06 09:30',reporter:'Quỳnh LD',team:'PLVH',status:'done',company:'MSI',project:'Tái đánh giá Costco',content:'Rà soát hồ sơ, hiện trường theo kế hoạch KSTT',progress:'100%',deadline:'08/06/2026',blocker:''},
+  {id:5,date:'08/06 10:15',reporter:'Duy TD',team:'PLVH',status:'done',company:'MBMB',project:'Điều chỉnh DA đầu tư MBMB',content:'Gửi nội dung đăng ký điều chỉnh dự án đầu tư sau khi UBND tỉnh chấp thuận gia hạn',progress:'100%',deadline:'08/06/2026',blocker:''},
+  {id:6,date:'08/06 14:00',reporter:'Trân ĐQ',team:'KSTT',status:'done',company:'MSC',project:'Hợp đồng mẫu',content:'Review hợp đồng vận chuyển hàng hoá nội địa',progress:'100%',deadline:'',blocker:''},
+  {id:7,date:'08/06 16:30',reporter:'Dũng DD',team:'KSTT',status:'wip',company:'VHC',project:'Phân tích rủi ro thuế TN VHC',content:'Rà soát, phân tích rủi ro nghĩa vụ thuế tài nguyên tại VHC',progress:'10%',deadline:'30/06/2026',blocker:''},
+  {id:8,date:'12/06 09:00',reporter:'Tien DTM',team:'KSTT',status:'wip',company:'NET/VCF',project:'ĐGTT Định kỳ 2026',content:'Hoàn thành đánh giá NET và VCF. E-CAPA gửi đúng hạn',progress:'25%',deadline:'31/07/2026',blocker:''},
+];
+
+let reports=[],members=[],bccvData=[],curTab='dash',fStatus='all',fTeam='all',showModal=false,modalType='',editId=null;
+let chartInst=null;
+
+function av(n){const p=n.split(/\s+/);return p.length>=2?(p[0][0]+p[p.length-1][0]).toUpperCase():n.substring(0,2).toUpperCase();}
+function ts(){return new Date().toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})+' '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});}
+function hb(b){if(!b)return false;const l=b.toLowerCase().trim();return l&&!['không','không vướng','không vướng mắc','k','no'].includes(l);}
+function stOf(r){return ST[r.status]||ST.wip;}
+function pct(d,t){return t?Math.round(d/t*100):0;}
+
+async function load(){
+  try{
+    const r=await window.storage.get('bccv_v2_reports',true);
+    reports=r&&r.value?JSON.parse(r.value):DEFAULT_REPORTS;
+  }catch{reports=[...DEFAULT_REPORTS];}
+  try{
+    const m=await window.storage.get('bccv_v2_members',true);
+    members=m&&m.value?JSON.parse(m.value):DEFAULT_MEMBERS;
+  }catch{members=[...DEFAULT_MEMBERS];}
+  try{
+    const b=await window.storage.get('bccv_v2_bccv',true);
+    bccvData=b&&b.value?JSON.parse(b.value):DEFAULT_BCCV;
+  }catch{bccvData=[...DEFAULT_BCCV];}
+}
+async function saveR(){try{await window.storage.set('bccv_v2_reports',JSON.stringify(reports),true);}catch{}}
+async function saveM(){try{await window.storage.set('bccv_v2_members',JSON.stringify(members),true);}catch{}}
+async function saveB(){try{await window.storage.set('bccv_v2_bccv',JSON.stringify(bccvData),true);}catch{}}
+
+function toast(msg,type='ok'){
+  const el=document.createElement('div');
+  const c=type==='ok'?'#0F6E56':type==='err'?'#A32D2D':'#054EA0';
+  const ic=type==='ok'?'ti-circle-check':type==='err'?'ti-alert-circle':'ti-info-circle';
+  el.className='toast';el.style.borderLeft=`2px solid ${c}`;
+  el.innerHTML=`<i class="ti ${ic}" style="font-size:15px;color:${c}" aria-hidden="true"></i><span>${msg}</span>`;
+  const w=document.getElementById('toasts');if(!w)return;
+  w.appendChild(el);setTimeout(()=>el.remove(),2800);
+}
+
+function sw(t){
+  curTab=t;
+  ['dash','form','list','bccv','members'].forEach(id=>{
+    const el=document.getElementById('tab-'+id);
+    if(el)el.classList.toggle('active',id===t);
+  });
+  if(chartInst){chartInst.destroy();chartInst=null;}
+  render();
+}
+
+function render(){
+  const m=document.getElementById('main');if(!m)return;
+  if(curTab==='dash')m.innerHTML=renderDash();
+  else if(curTab==='form')m.innerHTML=renderForm();
+  else if(curTab==='list')m.innerHTML=renderList();
+  else if(curTab==='bccv')m.innerHTML=renderBCCV();
+  else if(curTab==='members')m.innerHTML=renderMembers();
+  if(curTab==='dash')initDashChart();
+}
+
+function renderDash(){
+  const tot=reports.length;
+  const done=reports.filter(r=>r.status==='done').length;
+  const wip=reports.filter(r=>r.status==='wip').length;
+  const stk=reports.filter(r=>hb(r.blocker)).length;
+  const dp=tot?Math.round(done/tot*100):0;
+  const recent=reports.slice().reverse().slice(0,6);
+  const stkList=reports.filter(r=>hb(r.blocker)&&r.status!=='done');
+  const byTeam={};Object.keys(TC).forEach(t=>{byTeam[t]=reports.filter(r=>r.team===t).length;});
+  const maxT=Math.max(1,...Object.values(byTeam));
+  const alert=stkList.length?`<div class="alert-bar"><i class="ti ti-alert-triangle" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i><span><strong>${stkList.length} vướng mắc:</strong> ${stkList.map(r=>`<strong>${r.reporter}</strong>`).join(', ')}</span></div>`:'';
+
+  return`${alert}
+<div class="kpi-row">
+${[{l:'Tổng báo cáo',v:tot,s:'từ 01/06/2026',ac:'#054EA0'},{l:'Hoàn thành',v:done,s:`${dp}% tỷ lệ`,ac:'#0F6E56'},{l:'Đang thực hiện',v:wip,s:'records',ac:'#854F0B'},{l:'Vướng mắc',v:stk,s:'cần xử lý',ac:'#A32D2D'}]
+.map(k=>`<div class="kpi" style="--ac:${k.ac}"><div class="kpi-l">${k.l}</div><div class="kpi-v">${k.v}</div><div class="kpi-s">${k.s}</div></div>`).join('')}
+</div>
+<div class="grid2">
+<div class="panel">
+<div class="ph"><span>Phân bổ theo nhóm</span></div>
+<div class="pb">
+${Object.entries(byTeam).map(([t,v])=>`<div style="display:flex;align-items:center;gap:7px;margin-bottom:6px;font-size:10px;">
+<span style="font-family:var(--font-mono);color:var(--color-text-secondary);width:72px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t}</span>
+<div class="stat-bar-wrap"><div class="stat-fill" style="width:${Math.round(v/maxT*100)}%;background:${TC[t]||'#888'}"></div></div>
+<span style="font-family:var(--font-mono);color:var(--color-text-primary);min-width:16px;text-align:right;">${v}</span></div>`).join('')}
+</div></div>
+<div class="panel">
+<div class="ph"><span>Tình trạng tổng quan</span></div>
+<div class="pb">
+<div style="position:relative;width:72px;height:72px;margin:0 auto 12px;">
+<svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
+<circle cx="36" cy="36" r="28" fill="none" stroke="#E1F5EE" stroke-width="9"/>
+<circle cx="36" cy="36" r="28" fill="none" stroke="#0F6E56" stroke-width="9"
+stroke-dasharray="${2*Math.PI*28}" stroke-dashoffset="${2*Math.PI*28*(1-dp/100)}"
+stroke-linecap="round" transform="rotate(-90 36 36)"/>
+</svg>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+<span style="font-size:14px;font-weight:500;color:#0F6E56;font-family:var(--font-mono);">${dp}%</span>
+</div></div>
+${Object.entries(ST).map(([k,s])=>{const cnt=reports.filter(r=>r.status===k).length;return`<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;"><div style="width:7px;height:7px;border-radius:50%;background:${s.c};flex-shrink:0"></div><span style="font-size:10px;color:var(--color-text-secondary);flex:1;">${s.l}</span><span style="font-size:10px;font-weight:500;font-family:var(--font-mono);color:${s.c};">${cnt}</span></div>`;}).join('')}
+</div></div></div>
+<div class="panel">
+<div class="ph"><span>Báo cáo gần nhất</span><button class="btn-sec" onclick="exportCSV()" aria-label="Xuất CSV"><i class="ti ti-download" style="font-size:13px" aria-hidden="true"></i> Xuất CSV</button></div>
+<div class="pb">${recent.length?recent.map(recHtml).join(''):'<div class="no-data"><i class="ti ti-inbox" style="font-size:22px;display:block;margin-bottom:5px" aria-hidden="true"></i>Chưa có báo cáo</div>'}</div>
+</div>`;
+}
+
+function initDashChart(){}
+
+function recHtml(r){
+  const st=stOf(r);const tc=TC[r.team]||'#888';
+  const hb_=hb(r.blocker);const prog=r.progress?parseInt(r.progress):null;
+  return`<div class="rec" style="--rc:${hb_&&r.status!=='done'?'#E24B4A':st.c};--rb:${hb_&&r.status!=='done'?'#FCEBEB':st.bg}20;">
+<div class="av" style="background:${tc}22;color:${tc};">${av(r.reporter)}</div>
+<div style="flex:1;min-width:0;">
+<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:2px;">
+<span style="font-size:12px;font-weight:500;color:var(--color-text-primary);">${r.reporter}</span>
+<span class="badge" style="background:${tc}22;color:${tc};border:0.5px solid ${tc}44;">${r.team}</span>
+<span class="badge" style="background:${st.bg};color:${st.c};">${st.l}</span>
+</div>
+<div style="font-size:10px;color:var(--color-text-tertiary);font-family:var(--font-mono);margin-bottom:2px;">${r.date}${r.company?' · '+r.company:''}${r.deadline?' · DD:'+r.deadline:''}</div>
+${r.project?`<div style="font-size:10px;color:#054EA0;margin-bottom:2px;"><i class="ti ti-folder" style="font-size:11px" aria-hidden="true"></i> ${r.project}</div>`:''}
+<div style="font-size:11px;color:var(--color-text-secondary);line-height:1.5;">${r.content||'—'}</div>
+${prog!==null?`<div style="background:var(--color-border-tertiary);border-radius:999px;height:3px;overflow:hidden;margin-top:4px;"><div style="height:100%;border-radius:999px;background:${prog===100?'#0F6E56':prog>=50?'#854F0B':'#054EA0'};width:${prog}%;transition:width .8s"></div></div><div style="font-size:9px;color:var(--color-text-tertiary);margin-top:2px;font-family:var(--font-mono);">${r.progress}</div>`:''}
+${hb_&&r.status!=='done'?`<div style="background:#FAEEDA;border-radius:var(--border-radius-md);padding:4px 8px;margin-top:4px;font-size:10px;color:#633806;display:flex;align-items:center;gap:5px;"><i class="ti ti-alert-triangle" style="font-size:11px" aria-hidden="true"></i>${r.blocker}</div>`:''}
+</div>
+<div style="display:flex;flex-direction:column;gap:3px;align-items:flex-end;flex-shrink:0;">
+<button class="btn-sec" onclick="editReport(${r.id})" style="padding:3px 8px;font-size:10px;" aria-label="Sửa báo cáo"><i class="ti ti-edit" style="font-size:11px" aria-hidden="true"></i></button>
+<button class="btn-danger" onclick="delReport(${r.id})" aria-label="Xóa báo cáo"><i class="ti ti-trash" style="font-size:11px" aria-hidden="true"></i></button>
+</div>
+</div>`;
+}
+
+function renderForm(){
+  const editing=editId!==null;
+  const r=editing?reports.find(x=>x.id===editId):{};
+  const activeM=members.filter(m=>m.active);
+  const teamOpts=Object.keys(TC).map(t=>`<option value="${t}" ${r.team===t?'selected':''}>${t}</option>`).join('');
+  const stOpts=Object.entries(ST).map(([k,s])=>`<option value="${k}" ${(r.status||'wip')===k?'selected':''}>${s.l}</option>`).join('');
+  return`<div class="panel">
+<div class="ph"><span><i class="ti ti-edit" style="font-size:13px" aria-hidden="true"></i> ${editing?'Sửa báo cáo':'Tạo báo cáo mới'}</span>${editing?`<button class="btn-sec" onclick="cancelEdit()">Huỷ</button>`:''}</div>
+<div class="pb">
+<div class="grid2">
+<div><label>Họ tên *</label><input id="f-rep" value="${r.reporter||''}" placeholder="VD: Trân ĐQ" list="ml"/><datalist id="ml">${activeM.map(m=>`<option>${m.name}</option>`).join('')}</datalist></div>
+<div><label>Nhóm *</label><select id="f-team"><option value="">-- Chọn nhóm --</option>${teamOpts}</select></div>
+</div>
+<div class="grid2">
+<div><label>Tình trạng *</label><select id="f-status">${stOpts}</select></div>
+<div><label>Công ty</label><input id="f-co" value="${r.company||''}" placeholder="MCH / MSI / VCF..."/></div>
+</div>
+<div class="grid2">
+<div><label>Dự án / Task</label><input id="f-proj" value="${r.project||''}" placeholder="Tên dự án hoặc task cụ thể"/></div>
+<div><label>Tiến độ %</label><input id="f-prog" type="number" min="0" max="100" value="${r.progress?parseInt(r.progress):''}" placeholder="0–100"/></div>
+</div>
+<div style="margin-bottom:10px;"><label>Nội dung công việc *</label><textarea id="f-cont">${r.content||''}</textarea></div>
+<div class="grid2">
+<div><label>Deadline</label><input id="f-dl" type="date" value="${r.deadline||''}"/></div>
+<div><label>Vướng mắc (nếu có)</label><input id="f-blk" value="${r.blocker||''}" placeholder="Chờ X phản hồi..."/></div>
+</div>
+<button class="btn-primary" onclick="${editing?'saveEdit()':'submitReport()'}" id="sub-btn" style="width:100%;justify-content:center;margin-top:4px;">
+<i class="ti ti-send" style="font-size:14px" aria-hidden="true"></i> ${editing?'Lưu thay đổi':'Gửi báo cáo'}
+</button>
+</div></div>`;
+}
+
+function renderList(){
+  const filtered=reports.filter(r=>{
+    if(fStatus!=='all'&&r.status!==fStatus)return false;
+    if(fTeam!=='all'&&r.team!==fTeam)return false;
+    return true;
+  }).slice().reverse();
+  const teamBtns=Object.keys(TC).map(t=>`<button class="fbtn ${fTeam===t?'on':''}" onclick="setFT('${t}')">${t}</button>`).join('');
+  return`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center;">
+${['all','done','wip','stuck','wait'].map(s=>`<button class="fbtn ${fStatus===s?'on':''}" onclick="setFS('${s}')">${s==='all'?'Tất cả':ST[s]?.l||'—'}</button>`).join('')}
+<span style="width:0.5px;background:var(--color-border-tertiary);height:18px;margin:0 2px;"></span>
+${teamBtns}<button class="fbtn ${fTeam==='all'?'on':''}" onclick="setFT('all')">Tất cả nhóm</button>
+<button class="btn-sec" onclick="exportCSV()" style="margin-left:auto;" aria-label="Xuất CSV"><i class="ti ti-download" style="font-size:13px" aria-hidden="true"></i> Xuất CSV</button>
+</div>
+<div class="panel">
+<div class="ph"><span>Tất cả báo cáo</span><span style="font-size:10px;color:var(--color-text-tertiary);font-family:var(--font-mono);">${filtered.length} records</span></div>
+<div class="pb">${filtered.length?filtered.map(recHtml).join(''):'<div class="no-data"><i class="ti ti-inbox" style="font-size:22px;display:block;margin-bottom:5px" aria-hidden="true"></i>Không có kết quả</div>'}</div>
+</div>`;
+}
+
+function renderBCCV(){
+  const totCV=bccvData.reduce((a,t)=>a+t.total,0);
+  const doneCV=bccvData.reduce((a,t)=>a+t.done,0);
+  const pctCV=pct(doneCV,totCV);
+  return`<div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+<div class="kpi" style="--ac:#054EA0;"><div class="kpi-l">Tổng BCCV</div><div class="kpi-v">${totCV}</div><div class="kpi-s">từ đầu năm 2026</div></div>
+<div class="kpi" style="--ac:#0F6E56;"><div class="kpi-l">Hoàn thành</div><div class="kpi-v">${doneCV}</div><div class="kpi-s">${pctCV}% tỷ lệ</div></div>
+<div class="kpi" style="--ac:#854F0B;"><div class="kpi-l">Còn pending</div><div class="kpi-v">${totCV-doneCV}</div><div class="kpi-s">cần xử lý</div></div>
+</div>
+<div class="panel">
+<div class="ph"><span>Tiến độ BCCV theo bộ phận</span>
+<button class="btn-sec" onclick="showEditBCCV()" aria-label="Cập nhật số liệu"><i class="ti ti-edit" style="font-size:13px" aria-hidden="true"></i> Cập nhật số liệu</button>
+</div>
+<div class="pb">
+${bccvData.map(t=>{
+  const p=pct(t.done,t.total);
+  return`<div class="bccv-row">
+<div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;">
+<span style="display:inline-block;font-size:9px;font-weight:500;padding:1px 7px;border-radius:4px;font-family:var(--font-mono);background:${t.color}22;color:${t.color};border:0.5px solid ${t.color}44;flex-shrink:0;">${t.bp}</span>
+<span style="font-size:11px;color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.name}</span>
+</div>
+<div class="prog-track" style="max-width:160px;margin:0 12px;">
+<div class="prog-fill" style="width:${p}%;background:${t.color}"></div>
+</div>
+<span style="font-size:10px;font-family:var(--font-mono);color:${p>=100?'#0F6E56':p>=80?'#854F0B':'#A32D2D'};min-width:36px;text-align:right;">${p}%</span>
+<span style="font-size:10px;color:var(--color-text-tertiary);font-family:var(--font-mono);min-width:60px;text-align:right;">${t.done}/${t.total}</span>
+</div>`;}).join('')}
+</div></div>
+${showModal&&modalType==='bccv'?renderBCCVModal():''}`;
+}
+
+function renderBCCVModal(){
+  return`<div class="modal-bg" style="margin-top:12px;">
+<div class="modal">
+<div style="font-size:13px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary);">Cập nhật số liệu BCCV</div>
+${bccvData.map((t,i)=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+<span style="font-size:10px;font-family:var(--font-mono);width:80px;flex-shrink:0;color:var(--color-text-secondary);">${t.bp}</span>
+<div style="flex:1;"><label>Hoàn thành</label><input type="number" id="bc-done-${i}" value="${t.done}" min="0" max="${t.total}"/></div>
+<div style="flex:1;"><label>Tổng</label><input type="number" id="bc-tot-${i}" value="${t.total}" min="0"/></div>
+</div>`).join('')}
+<div style="display:flex;gap:8px;margin-top:12px;">
+<button class="btn-primary" onclick="saveBCCVModal()"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i> Lưu</button>
+<button class="btn-sec" onclick="closeModal()">Huỷ</button>
+</div>
+</div></div>`;
+}
+
+function renderMembers(){
+  const active=members.filter(m=>m.active);
+  const inactive=members.filter(m=>!m.active);
+  return`<div class="panel">
+<div class="ph"><span>Nhân sự đang làm việc (${active.length})</span>
+<button class="btn-primary" onclick="showAddMember()" aria-label="Thêm nhân sự"><i class="ti ti-plus" style="font-size:13px" aria-hidden="true"></i> Thêm nhân sự</button>
+</div>
+<div class="pb">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+${active.map(m=>{
+  const c=TC[m.team]||'#888';
+  const cnt=reports.filter(r=>r.reporter===m.name).length;
+  const dc=reports.filter(r=>r.reporter===m.name&&r.status==='done').length;
+  return`<div class="member-card">
+<div class="av" style="width:32px;height:32px;font-size:11px;background:${c}22;color:${c};">${av(m.name)}</div>
+<div style="flex:1;min-width:0;">
+<div style="font-size:12px;font-weight:500;color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.name}</div>
+<div style="display:flex;align-items:center;gap:5px;margin-top:2px;flex-wrap:wrap;">
+<span class="badge" style="background:${c}22;color:${c};border:0.5px solid ${c}44;">${m.team}</span>
+<span style="font-size:9px;color:var(--color-text-tertiary);font-family:var(--font-mono);">${dc}/${cnt} BC</span>
+</div>
+</div>
+<div style="display:flex;gap:4px;">
+<button class="btn-danger" onclick="toggleMember('${m.name}')" title="Đánh dấu đã nghỉ" aria-label="Đánh dấu đã nghỉ"><i class="ti ti-user-off" style="font-size:11px" aria-hidden="true"></i></button>
+<button class="btn-danger" onclick="delMember('${m.name}')" aria-label="Xoá nhân sự"><i class="ti ti-trash" style="font-size:11px" aria-hidden="true"></i></button>
+</div>
+</div>`;}).join('')}
+</div>
+</div></div>
+${inactive.length?`<div class="panel">
+<div class="ph"><span style="color:var(--color-text-tertiary);">Đã nghỉ việc (${inactive.length})</span></div>
+<div class="pb"><div style="display:flex;gap:8px;flex-wrap:wrap;">
+${inactive.map(m=>`<div style="display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);opacity:.5;">
+<div class="av" style="width:22px;height:22px;font-size:9px;background:var(--color-background-secondary);color:var(--color-text-tertiary);">${av(m.name)}</div>
+<span style="font-size:11px;color:var(--color-text-tertiary);text-decoration:line-through;">${m.name}</span>
+<span style="font-size:9px;font-family:var(--font-mono);color:var(--color-text-tertiary);">${m.team}</span>
+<button class="btn-sec" onclick="toggleMember('${m.name}')" style="padding:2px 6px;font-size:9px;" aria-label="Kích hoạt lại">Kích hoạt</button>
+</div>`).join('')}
+</div></div></div>`:''}
+${showModal&&modalType==='addMember'?renderAddMemberModal():''}`;
+}
+
+function renderAddMemberModal(){
+  return`<div class="modal-bg" style="margin-top:12px;">
+<div class="modal">
+<div style="font-size:13px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary);">Thêm nhân sự mới</div>
+<div style="margin-bottom:10px;"><label>Họ tên *</label><input id="nm-name" placeholder="VD: Linh NTT"/></div>
+<div style="margin-bottom:14px;"><label>Nhóm *</label>
+<select id="nm-team"><option value="">-- Chọn nhóm --</option>${Object.keys(TC).map(t=>`<option>${t}</option>`).join('')}</select>
+</div>
+<div style="display:flex;gap:8px;">
+<button class="btn-primary" onclick="saveMember()"><i class="ti ti-user-plus" style="font-size:13px" aria-hidden="true"></i> Thêm</button>
+<button class="btn-sec" onclick="closeModal()">Huỷ</button>
+</div>
+</div></div>`;
+}
+
+function showEditBCCV(){showModal=true;modalType='bccv';render();}
+function showAddMember(){showModal=true;modalType='addMember';render();}
+function closeModal(){showModal=false;modalType='';render();}
+
+async function saveBCCVModal(){
+  bccvData=bccvData.map((t,i)=>{
+    const d=parseInt(document.getElementById('bc-done-'+i)?.value)||t.done;
+    const tot=parseInt(document.getElementById('bc-tot-'+i)?.value)||t.total;
+    return{...t,done:Math.min(d,tot),total:tot};
+  });
+  await saveB();closeModal();toast('Đã cập nhật số liệu BCCV');
+}
+
+async function saveMember(){
+  const name=document.getElementById('nm-name')?.value?.trim();
+  const team=document.getElementById('nm-team')?.value;
+  if(!name||!team){toast('Vui lòng điền đủ thông tin','err');return;}
+  if(members.find(m=>m.name===name)){toast('Tên nhân sự đã tồn tại','err');return;}
+  members.push({name,team,active:true});
+  await saveM();closeModal();toast(`Đã thêm ${name} vào ${team}`);
+}
+
+async function toggleMember(name){
+  const m=members.find(x=>x.name===name);if(!m)return;
+  m.active=!m.active;
+  await saveM();render();
+  toast(m.active?`${name} đã được kích hoạt lại`:`${name} đánh dấu đã nghỉ việc`);
+}
+
+async function delMember(name){
+  members=members.filter(m=>m.name!==name);
+  await saveM();render();toast(`Đã xoá ${name}`);
+}
+
+async function submitReport(){
+  const rep=document.getElementById('f-rep')?.value?.trim();
+  const team=document.getElementById('f-team')?.value;
+  const cont=document.getElementById('f-cont')?.value?.trim();
+  if(!rep||!team||!cont){toast('Vui lòng điền đủ các trường bắt buộc (*)','err');return;}
+  const prog=document.getElementById('f-prog')?.value;
+  const rec={id:Date.now(),date:ts(),reporter:rep,team,
+    status:document.getElementById('f-status').value,
+    company:document.getElementById('f-co').value.trim(),
+    project:document.getElementById('f-proj').value.trim(),
+    progress:prog?(prog+'%'):'',content:cont,
+    deadline:document.getElementById('f-dl').value,
+    blocker:document.getElementById('f-blk').value.trim()};
+  reports.push(rec);
+  await saveR();toast('Báo cáo đã được lưu thành công!');sw('dash');
+}
+
+function editReport(id){editId=id;sw('form');}
+function cancelEdit(){editId=null;sw('list');}
+
+async function saveEdit(){
+  const rep=document.getElementById('f-rep')?.value?.trim();
+  const team=document.getElementById('f-team')?.value;
+  const cont=document.getElementById('f-cont')?.value?.trim();
+  if(!rep||!team||!cont){toast('Vui lòng điền đủ các trường bắt buộc (*)','err');return;}
+  const prog=document.getElementById('f-prog')?.value;
+  const idx=reports.findIndex(r=>r.id===editId);if(idx===-1)return;
+  reports[idx]={...reports[idx],reporter:rep,team,
+    status:document.getElementById('f-status').value,
+    company:document.getElementById('f-co').value.trim(),
+    project:document.getElementById('f-proj').value.trim(),
+    progress:prog?(prog+'%'):'',content:cont,
+    deadline:document.getElementById('f-dl').value,
+    blocker:document.getElementById('f-blk').value.trim()};
+  await saveR();editId=null;toast('Đã cập nhật báo cáo');sw('list');
+}
+
+async function delReport(id){
+  reports=reports.filter(r=>r.id!==id);
+  await saveR();render();toast('Đã xoá báo cáo');
+}
+
+function setFS(s){fStatus=s;render();}
+function setFT(t){fTeam=t;render();}
+
+function exportCSV(){
+  const rows=[['ID','Ngày','Người BC','Nhóm','Tình trạng','Công ty','Dự án','Tiến độ','Nội dung','Deadline','Vướng mắc']];
+  reports.forEach(r=>rows.push([r.id,r.date,r.reporter,r.team,ST[r.status]?.l||r.status,r.company,r.project,r.progress,`"${(r.content||'').replace(/"/g,'""')}"`,r.deadline,r.blocker]));
+  const csv=rows.map(r=>r.join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;
+  a.download=`BCCV_Report_${new Date().toLocaleDateString('vi-VN').replace(/\//g,'-')}.csv`;
+  a.click();URL.revokeObjectURL(url);
+  toast('Đã xuất file CSV thành công!');
+}
+
+function updateClock(){
+  const el=document.getElementById('clock');
+  if(el)el.textContent=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' ICT';
+}
+
+async function init(){
+  await load();render();
+  setInterval(()=>{if(curTab==='dash')render();},15000);
+  setInterval(updateClock,1000);updateClock();
+}
+init();
+</script>
